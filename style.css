@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Page */
+body {
+    min-height: 100vh;
+    background: #0f0f0f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    padding: 10px; /* mobile breathing space */
+}
+
+/* App container */
+.container {
+    width: 380px;
+    max-width: 100%;
+    background: #1a1a1a;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Title */
+.container h1 {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+/* Search bar */
+.search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+#searchBtn {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    background: #1db954;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Song list hidden initially */
+#songList {
+    display: none;
+}
+
+/* Show when songs exist */
+#songList:not(:empty) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+/* Song item */
+#songList div {
+    background: #262626;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#songList div:hover {
+    background: #303030;
+}
+
+/* Song text */
+#songList div strong {
+    display: block;
+    font-size: 14px;
+}
+
+#songList div span {
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* Audio player */
+#audio {
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* Error */
+#error {
+    margin-top: 8px;
+    color: red;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================
+   RESPONSIVE PART (🔥 MAIN)
+========================= */
+
+/* Tablets & small screens */
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    .container h1 {
+        font-size: 20px;
+    }
+
+    #searchInput,
+    #searchBtn {
+        font-size: 13px;
+    }
+
+    #songList:not(:empty) {
+        max-height: 240px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 400px) {
+    body {
+        padding: 6px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .container h1 {
+        font-size: 18px;
+    }
+
+    .search-bar {
+        gap: 6px;
+    }
+
+    #searchInput {
+        padding: 8px;
+    }
+
+    #searchBtn {
+        padding: 8px 10px;
+    }
+
+    #songList div {
+        padding: 6px 8px;
+    }
+
+    #songList div strong {
+        font-size: 13px;
+    }
+
+    #songList div span {
+        font-size: 11px;
+    }
+}
+/* =========================
+   REAL MOBILE RESPONSIVE FIX
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        align-items: flex-start; /* top se start */
+        padding: 0;
+    }
+
+    .container {
+        width: 100%;
+        min-height: 100vh;   /* full screen app */
+        border-radius: 0;   /* card feel hatao */
+        padding: 14px;
+    }
+
+    .container h1 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .search-bar {
+        gap: 6px;
+    }
+
+    #searchInput {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    #searchBtn {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    #songList:not(:empty) {
+        max-height: none;   /* full scroll allowed */
+    }
+
+    #songList div {
+        padding: 10px;
+    }
+
+    #audio {
+        position: sticky;
+        bottom: 0;
+        background: #1a1a1a;
+        padding-top: 6px;
+    }
+}
